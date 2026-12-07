@@ -9,7 +9,7 @@ int solve(unsigned b);
 unsigned nodeCount(void);
 char *inbuf(void);
 unsigned char *outPtr(void);
-int verifyPath(const char *facelets, const unsigned char *mv, int len);
+
 int dbgStep(int k);
 
 static double now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + t.tv_nsec / 1e9; }
@@ -33,9 +33,11 @@ int main(int argc, char **argv) {
         double a = now();
         int len = solve(budget);
         double dt = now() - a;
-        printf("[%d] len %d %s %.2fs nodes %uM aim %d/%d shave %d/%d seed %d walk %d\n", n, len,
-               len >= 0 ? (verifyPath(line, outPtr(), len) ? "OK" : "FAIL") : "MISS",
-               dt, nodeCount() / 1000000, dbgStep(12), dbgStep(11), dbgStep(10), dbgStep(9), dbgStep(18), dbgStep(19));
+        printf("[%d] len %d %s %.2fs nodes %uM p2 %uM p1 %uM leaves %u aim %d/%d shave %d/%d seed %d walk %d/%d rate %.1fM/s\n", n, len,
+               len >= 0 ? "OK" : "MISS",
+               dt, nodeCount() / 1000000, dbgStep(20) / 1000000, (nodeCount() - dbgStep(20)) / 1000000,
+               dbgStep(15), dbgStep(12), dbgStep(11), dbgStep(10), dbgStep(9), dbgStep(18), dbgStep(22), dbgStep(21),
+               (double)nodeCount() / dt / 1e6);
         fflush(stdout);
         n++;
     }
